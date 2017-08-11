@@ -15,29 +15,30 @@ Download the official release here:
 
 The release candidates are also available in the following link.
 
-For the kernel driver: `git clone https://github.com/atwilc3000/driver.git`
+For the kernel driver: `git clone https://github.com/linux4wilc/driver.git`
 
-For the firmware: `git clone https://github.com/atwilc3000/firmware.git`
+For the firmware: `git clone https://github.com/linux4wilc/firmware.git`
 
 ## Build
-* Go to the wireless directory: `cd /kernel/drivers/wireless`
+* Go to the staging directory: `cd /drivers/staging/`
 
-* Create the _atmel_ directory: `mkdir atmel`
+* Create the _wilc1000_ directory if not preset: `mkdir wilc1000`
 
-* Place the wireless driver into the _atmel_ directory.
+* Place the wireless driver into the _wilc1000_ directory.
 
-* Modify the **/wireless/Kconfig** to add wireless driver Kconfig.
+* Modify the **/staging/Kconfig** to add wireless driver Kconfig.
 
 ```
-# Add Atmel Kconfig 
-source "drivers/net/wireless/atmel/Kconfig
+# Add WILC Kconfig 
+source "drivers/staging/wilc1000/Kconfig
 ```
 
-* Modify the **/wireless/Makefile** to add wireless driver in the Kbuild.
+* Modify the **drivers/staging/Makefile** to add wireless driver in the Kbuild.
 
 ```
 # Add Atmel here
-obj-$(CONFIG_ATMEL_SMARTCONNECT) += atmel/
+obj-$(CONFIG_WILC) += wilc1000/
+**NOTE: Directory name is wilc1000 for legacy reasons only. The driver supports both wilc1000 & wilc3000**
 ```
 
 * Configure the kernel with your favorite, for example, `make menuconfig`.
