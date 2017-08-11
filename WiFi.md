@@ -539,7 +539,8 @@ Then, update the **/etc/init.d/S80dhcp-server** like the following:
 
 Make sure that the network is enabled with WILC in the Linux platform before running AP mode. Otherwise, if not enabled, issue the following commands to enable the network.
 
-    $ insmod /lib/modules/3.10.0/kernel/drivers/net/wireless/Atmel/wilc3000/wilc3000.ko
+    $ insmod /lib/modules/<kernel_version>/kernel/drivers/staging/wilc1000/wilc.ko
+    $ insmod /lib/modules/<kernel_version>/kernel/drivers/staging/wilc1000/wilc-sdio.ko
     $ ifconfig wlan0 up
 
 Then issue the followings to run AP mode in Linux platform with WILC.
