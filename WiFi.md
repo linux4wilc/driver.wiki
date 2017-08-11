@@ -1,9 +1,8 @@
 Welcome to the WiFi tutorials. This page provides information on wireless connectivity of Microchip 802.11 drivers.
 
 # Contents
-1. STA mode
-2. AP mode
-3. P2P mode
+1. [STA mode](https://github.com/linux4wilc/driver/wiki/wifi#sta-mode)
+2. [AP mode](https://github.com/linux4wilc/driver/wiki/wifi#ap-mode)
 
 ## STA mode
 ### iw
