@@ -4,6 +4,7 @@ This wiki page provides information on Microchip's 802.11/BT Combo SoC ATWILC300
 
 # Tutorials
 * [WiFi](https://github.com/linux4wilc/driver/wiki/wifi)
+* [Bluetooth](https://github.com/linux4wilc/driver/wiki/bluetooth)
 
 ## Download
 
