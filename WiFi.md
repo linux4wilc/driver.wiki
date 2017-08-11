@@ -49,7 +49,8 @@ Connects to an unprotected network that was found during the scan. In this case,
 
     $ iw wlan0 connect DEMO_AP
 
-The following command will display the link status. If not connected, Not connected is shown. It should be noted that if the network is disconnected due to any issues, the connection command should be reissued by a user. The wpa_supplicant will automatically try to reconnect to networks when the connection is lost.
+The following command will display the link status. If not connected, Not connected is shown. It should be noted that if the network is disconnected due to any issues, the connection command should be reissued by a user. The [wpa_supplicant](https://github.com/linux4wilc/driver/wiki/wifi#wpa_supplicant)
+ will automatically try to reconnect to networks when the connection is lost.
 
     $ iw wlan0 link
     Connected to 00:26:66:23:05:a4 (on wlan0)
@@ -59,7 +60,7 @@ The following command will display the link status. If not connected, Not connec
     tx bitrate: 36.0 MBit/s
 
 #### Connect to the WEP protected network
-The iw tool dosen't support to connect to WPA/WPA2 protected networks. Note that wpa_supplicant supports WPA/WPA2 protected networks.
+The iw tool dosen't support to connect to WPA/WPA2 protected networks. Note that [wpa_supplicant](https://github.com/linux4wilc/driver/wiki/wifi#wpa_supplicant) supports WPA/WPA2 protected networks.
 
     $ iw wlan0 connect DEMO_AP key 0:112234455
 
@@ -126,17 +127,17 @@ To get station statistic information such as the amount of tx/rx bytes, signal a
       bsd = BSD 802.11 support (Atheros, etc.)
       ndis = Windows NDIS driver
 
-For the Atmel wireless drivers, start wpa_supplicant daemon in the background.
+For the Microchip wireless drivers, start wpa_supplicant daemon in the background.
 
-    wpa_supplicant -B -iwlan0 -Dnl80211 -c/etc/wpa_supplicant.conf
+`wpa_supplicant -B -iwlan0 -Dnl80211 -c/etc/wpa_supplicant.conf`
 
 For more debugging log, start the daemon with debugging option enabled.
 
-    wpa_supplicant -d -iwlan0 -Dnl80211 -c/etc/wpa_supplicant.conf
+`wpa_supplicant -d -iwlan0 -Dnl80211 -c/etc/wpa_supplicant.conf`
 
 #### wpa_supplicant.conf
 
-wpa_supplicant is configured using a text file that lists all accepted networks and security policies, including pre-shared keys. See here for the detailed features and options in wpa_supplicant configuration file. For the simplest use, the configuration file includes the followings:
+wpa_supplicant is configured using a text file that lists all accepted networks and security policies, including pre-shared keys. See [here](http://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf) for the detailed features and options in wpa_supplicant configuration file. For the simplest use, the configuration file includes the followings:
 
     ctrl_interface=/var/run/wpa_supplicant
     update_config=1
@@ -412,11 +413,11 @@ To obtain IP address, issue the following command.
 
 ## AP mode
 
-This page introduces the hostapd which is an IEEE802.11 AP to provide information how to configure the Atmel 802.11 wireless devices to work in access point. The hostapd is a user space daemon for AP and authentication servers. Refer to the hostapd homepage for more information on supported security features, EAP methods, and wireless cards/drivers and so on.
+This page introduces the hostapd which is an IEEE802.11 AP to provide information how to configure the Microchip 802.11 wireless devices to work in access point. The hostapd is a user space daemon for AP and authentication servers. Refer to the [hostapd homepage](http://w1.fi/hostapd/) for more information on supported security features, EAP methods, and wireless cards/drivers and so on.
 
 #### hostapd.conf
 
-The hostpapd configuration file, usually located in **/etc/hostapd.conf**, defines the soft AP mode settings with various options (See detailed information on hostapd.conf). The most common options used in the hostapd.conf are:
+The hostpapd configuration file, usually located in **/etc/hostapd.conf**, defines the soft AP mode settings with various options (See detailed information on [hostapd.conf](http://w1.fi/cgit/hostap/plain/hostapd/hostapd.conf)). The most common options used in the hostapd.conf are:
 
 * interface: AP netdevice name, for example, wlan0 in the most cases.
 * driver: interface type, nl80211 used with all Linux nl80211/mac80211 drivers in the most cases.
